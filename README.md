@@ -8,6 +8,22 @@ The crate requires macOS 11 or later and Rust 1.87 or later.
 
 Version 0.2 uses `accesskit` 0.25.2 and `accesskit_consumer` 0.39.2. Its public AccessKit types are not compatible with version 0.1.
 
+## Requirements
+
+Build an `x86_64` macOS binary with a deployment target of macOS 11.0 or later. Rust builds
+`x86_64` macOS binaries for macOS 10.12 by default. With that target, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswiftCore.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=11.0` in the
+environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "11.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Quick start
 
 `SubclassingAdapter::for_window` attaches an adapter to the content view of a window. A window library, for example one that gives a `raw-window-handle`, can supply the `NSWindow` pointer.

@@ -70,7 +70,6 @@ fn main() {
             let xcode = String::from_utf8_lossy(&o.stdout).trim().to_string();
             let swift_lib =
                 format!("{xcode}/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx");
-            println!("cargo:rustc-link-arg=-Wl,-rpath,{swift_lib}");
             println!("cargo:rustc-link-search=native={swift_lib}");
         }
     }
